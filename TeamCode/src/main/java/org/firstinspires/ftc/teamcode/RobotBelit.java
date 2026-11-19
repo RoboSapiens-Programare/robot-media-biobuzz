@@ -7,12 +7,14 @@ import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Brat", group = "TeleOp")
+@TeleOp(name = "Robot", group = "TeleOp")
 public class RobotBelit extends OpMode {
 
     private Servo clawServo;
-    private Servo gleznaServo;
-    private Servo armServo;
+    private Servo gleznarightServo;
+    private Servo gleznaleftServo;
+    private Servo armrightServo;
+    private Servo armleftServo;
     private Servo leftServo;
     private Servo rightServo;
     private DcMotor rightDrive;
@@ -36,20 +38,29 @@ public class RobotBelit extends OpMode {
     public void init() {
         rightDrive = hardwareMap.get(DcMotor.class, "rightDrive");
         leftDrive = hardwareMap.get(DcMotor.class, "leftDrive");
+        gleznarightServo = hardwareMap.get(Servo.class, "gleznarightServo");
+        gleznaleftServo = hardwareMap.get(Servo.class, "gleznaleftServo");
+        armrightServo = hardwareMap.get(Servo.class, "armrightServo");
+        armleftServo = hardwareMap.get(Servo.class, "armleftServo");
+        rightServo = hardwareMap.get(Servo.class, "rightServo");
+        leftServo = hardwareMap.get(Servo.class, "leftServo");
+        clawServo = hardwareMap.get(Servo.class, "claw");
 
         rightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         leftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
+        gleznarightServo.setDirection(Servo.Direction.FORWARD);
+        gleznaleftServo.setDirection(Servo.Direction.REVERSE);
+        armrightServo.setDirection(Servo.Direction.FORWARD);
+        armleftServo.setDirection(Servo.Direction.REVERSE);
+        rightServo.setDirection(Servo.Direction.FORWARD);
+        leftServo.setDirection(Servo.Direction.REVERSE);
 
-        clawServo = hardwareMap.get(Servo.class, "claw");
-        gleznaServo = hardwareMap.get(Servo.class, "gleznaServo");
-        armServo = hardwareMap.get(Servo.class, "armServo");
-        leftServo = hardwareMap.get(Servo.class, "leftServo");
-        rightServo = hardwareMap.get(Servo.class, "rightServo");
-
-        gleznaServo.setPosition(gleznaPos);
-        armServo.setPosition(armPos);
+        gleznarightServo.setPosition(gleznaPos);
+        gleznaleftServo.setPosition(gleznaPos);
+        armrightServo.setPosition(armPos);
+        armleftServo.setPosition(armPos);
+        rightServo.setPosition(basePos);
         leftServo.setPosition(basePos);
-        rightServo.setPosition(1.0 - basePos);
         clawServo.setPosition(clawPos);
 
         telemetry.addData("Status", "Initializat");
@@ -62,19 +73,19 @@ public class RobotBelit extends OpMode {
         double leftPower = 0;
         String directie = "OPRIT";
 
-        if(gamepad1.dpad_up){
+        if (gamepad1.dpad_up) {
             leftPower = Drive_power;
             rightPower = Drive_power;
             directie = "INAINTE";
-        } else if(gamepad1.dpad_down){
+        } else if (gamepad1.dpad_down) {
             leftPower = -Drive_power;
             rightPower = -Drive_power;
             directie = "INAPOI";
-        } else if(gamepad1.dpad_right){
+        } else if (gamepad1.dpad_right) {
             leftPower = Turn_power;
             rightPower = -Turn_power;
             directie = "DREAPTA";
-        } else if(gamepad1.dpad_left){
+        } else if (gamepad1.dpad_left) {
             leftPower = -Turn_power;
             rightPower = Turn_power;
             directie = "STANGA";
@@ -90,7 +101,8 @@ public class RobotBelit extends OpMode {
             gleznaPos += input * GLEZNA_SPEED;
         }
         gleznaPos = Range.clip(gleznaPos, 0.0, 1.0);
-        gleznaServo.setPosition(gleznaPos);
+        gleznarightServo.setPosition(gleznaPos);
+        gleznaleftServo.setPosition(gleznaPos);
 
         if (gamepad1.left_bumper) {
             armPos += ARM_SPEED;
@@ -99,7 +111,8 @@ public class RobotBelit extends OpMode {
             armPos -= ARM_SPEED;
         }
         armPos = Range.clip(armPos, 0.0, 1.0);
-        armServo.setPosition(armPos);
+        armrightServo.setPosition(armPos);
+        armleftServo.setPosition(armPos);
 
         if (gamepad1.right_bumper) {
             basePos += BASE_SPEED;
@@ -109,7 +122,7 @@ public class RobotBelit extends OpMode {
         }
         basePos = Range.clip(basePos, 0.0, 1.0);
         leftServo.setPosition(basePos);
-        rightServo.setPosition(1.0 - basePos);
+        rightServo.setPosition(basePos);
 
         if (clawPos == 1.0) {
             telemetry.addData("Gheara", "DESCHISA");
