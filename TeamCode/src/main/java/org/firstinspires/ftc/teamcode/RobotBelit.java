@@ -136,6 +136,5 @@ public class RobotBelit extends OpMode {
         telemetry.addData("Putere stanga:", "%.2f", leftPower);
         telemetry.addData("Putere dreapta:", "%.2f", rightPower);
         telemetry.update();
-
     }
 }
