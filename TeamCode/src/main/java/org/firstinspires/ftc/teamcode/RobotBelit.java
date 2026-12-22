@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Robotbeli", group = "TeleOp")
+@TeleOp(name = "Robotbelit", group = "TeleOp")
 public class RobotBelit extends OpMode {
 
     private Servo clawServo;
@@ -107,8 +107,6 @@ public class RobotBelit extends OpMode {
         if (gamepad1.left_bumper) {
             if (armPos < 0.65){
                 armPos += ARM_SPEED;
-            } else {
-                telemetry.addData("Brat", "%.2f", "Pozitie maxima");
             }
         }
         if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
@@ -121,8 +119,6 @@ public class RobotBelit extends OpMode {
         if (gamepad1.right_bumper) {
             if (basePos < 0.65) {
                 basePos += BASE_SPEED;
-            } else {
-                telemetry.addData("Baza", "%.2f", "Pozitie maxima");
             }
         }
         if (gamepad1.right_trigger > TRIGGER_THRESHOLD) {
