@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Robot", group = "TeleOp")
+@TeleOp(name = "Robotbeli", group = "TeleOp")
 public class RobotBelit extends OpMode {
 
     private Servo clawServo;
@@ -20,9 +20,9 @@ public class RobotBelit extends OpMode {
     private DcMotor rightDrive;
     private DcMotor leftDrive;
 
-    private static final double GLEZNA_SPEED = 0.01;
-    private static final double ARM_SPEED   = 0.01;
-    private static final double BASE_SPEED  = 0.01;
+    private static final double GLEZNA_SPEED = 0.007;
+    private static final double ARM_SPEED   = 0.007;
+    private static final double BASE_SPEED  = 0.007;
 
     private static final double DEADZONE = 0.1;
     private static final double TRIGGER_THRESHOLD = 0.1;
