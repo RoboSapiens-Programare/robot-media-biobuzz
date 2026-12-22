@@ -20,14 +20,14 @@ public class RobotBelit extends OpMode {
     private DcMotor rightDrive;
     private DcMotor leftDrive;
 
-    private static final double GLEZNA_SPEED = 0.007;
-    private static final double ARM_SPEED   = 0.007;
-    private static final double BASE_SPEED  = 0.007;
+    private static final double GLEZNA_SPEED = 0.005;
+    private static final double ARM_SPEED   = 0.005;
+    private static final double BASE_SPEED  = 0.005;
 
     private static final double DEADZONE = 0.1;
     private static final double TRIGGER_THRESHOLD = 0.1;
-    private static final double Drive_power = 0.8;
-    private static final double Turn_power = 0.8;
+    private static final double Drive_power = 0.3;
+    private static final double Turn_power = 0.3;
 
     private double gleznaPos = 0.5;
     private double armPos = 0.5;
