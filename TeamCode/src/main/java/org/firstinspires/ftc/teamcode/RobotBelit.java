@@ -104,29 +104,33 @@ public class RobotBelit extends OpMode {
         gleznarightServo.setPosition(gleznaPos);
         gleznaleftServo.setPosition(gleznaPos);
 
-        if(armPos <= 0.65) {
-            if (gamepad1.left_bumper) {
+        if (gamepad1.left_bumper) {
+            if (armPos < 0.65){
                 armPos += ARM_SPEED;
+            } else {
+                telemetry.addData("Brat", "%.2f", "Pozitie maxima");
             }
-            if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
-                armPos -= ARM_SPEED;
-            }
-            armPos = Range.clip(armPos, 0.0, 1.0);
-            armrightServo.setPosition(armPos);
-            armleftServo.setPosition(armPos);
         }
+        if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
+            armPos -= ARM_SPEED;
+        }
+        armPos = Range.clip(armPos, 0.0, 1.0);
+        armrightServo.setPosition(armPos);
+        armleftServo.setPosition(armPos);
 
-        if (basePos <= 0.65) {
-            if (gamepad1.right_bumper) {
+        if (gamepad1.right_bumper) {
+            if (basePos < 0.65) {
                 basePos += BASE_SPEED;
+            } else {
+                telemetry.addData("Baza", "%.2f", "Pozitie maxima");
             }
-            if (gamepad1.right_trigger > TRIGGER_THRESHOLD) {
-                basePos -= BASE_SPEED;
-            }
-            basePos = Range.clip(basePos, 0.0, 1.0);
-            leftServo.setPosition(basePos);
-            rightServo.setPosition(basePos);
         }
+        if (gamepad1.right_trigger > TRIGGER_THRESHOLD) {
+            basePos -= BASE_SPEED;
+        }
+        basePos = Range.clip(basePos, 0.0, 1.0);
+        leftServo.setPosition(basePos);
+        rightServo.setPosition(basePos);
 
         if (clawPos == 1.0) {
             telemetry.addData("Gheara", "DESCHISA");
@@ -134,8 +138,8 @@ public class RobotBelit extends OpMode {
             telemetry.addData("Gheara", "INCHISA");
         }
         telemetry.addData("Glezna", "%.2f", gleznaPos);
-        telemetry.addData("Brat", "%.2f", armPos);
-        telemetry.addData("Baza", "%.2f", basePos);
+        telemetry.addData("Brat", "%.2f", armPos == 0.65 ? "Pozitie maxima" : armPos);
+        telemetry.addData("Baza", "%.2f", basePos == 0.65 ? "Pozitie maxima" : basePos);
         telemetry.addData("Directie:", directie);
         telemetry.addData("Putere stanga:", "%.2f", leftPower);
         telemetry.addData("Putere dreapta:", "%.2f", rightPower);
