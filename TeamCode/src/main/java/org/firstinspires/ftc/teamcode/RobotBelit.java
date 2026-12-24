@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import java.util.Locale;
 
 @TeleOp(name = "Robotbelit", group = "TeleOp")
 public class RobotBelit extends OpMode {
@@ -134,8 +135,8 @@ public class RobotBelit extends OpMode {
             telemetry.addData("Gheara", "INCHISA");
         }
         telemetry.addData("Glezna", "%.2f", gleznaPos);
-        telemetry.addData("Brat", "%.2f", armPos == 0.65 ? "Pozitie maxima" : armPos);
-        telemetry.addData("Baza", "%.2f", basePos == 0.65 ? "Pozitie maxima" : basePos);
+        telemetry.addData("Brat", armPos >= 0.65 ? "Pozitie maxima" : String.format(Locale.US,"%.2f", armPos));
+        telemetry.addData("Baza", basePos >= 0.65 ? "Pozitie maxima" : String.format(Locale.US,"%.2f", basePos));
         telemetry.addData("Directie:", directie);
         telemetry.addData("Putere stanga:", "%.2f", leftPower);
         telemetry.addData("Putere dreapta:", "%.2f", rightPower);
